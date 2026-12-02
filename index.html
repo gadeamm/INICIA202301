@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto INICIA 2023/01</title>
+<meta name="description" content="Resumen breve del proyecto y sus publicaciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eef2f1;
+    --panel: #14283a;
+    --panel-text: #e8f0ee;
+    --ink: #1a2530;
+    --muted: #55656f;
+    --accent: #0f7a73;
+    --accent-soft: #cfe6e2;
+    --line: #c9d4d2;
+    --head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--body); font-size: 1.0625rem; line-height: 1.65;
+    display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid #e0a526; outline-offset: 2px;
+  }
+
+  /* Barra lateral */
+  aside {
+    background: var(--panel); color: var(--panel-text);
+    padding: 2.5rem 1.75rem; position: sticky; top: 0; height: 100vh;
+    display: flex; flex-direction: column; gap: 2rem;
+  }
+  aside h1 { font-family: var(--head); font-size: 1.7rem; line-height: 1.15; margin: 0 0 .6rem; font-weight: 700; }
+  aside .sub { margin: 0; font-size: .95rem; color: #aebfbd; }
+  nav { display: flex; flex-direction: column; gap: .25rem; }
+  nav a {
+    color: var(--panel-text); text-decoration: none; font-family: var(--head);
+    padding: .45rem .75rem; border-left: 3px solid transparent;
+  }
+  nav a:hover { border-left-color: var(--accent-soft); background: rgba(255,255,255,.06); }
+  .funding { margin-top: auto; font-size: .85rem; color: #aebfbd; }
+
+  /* Contenido */
+  main { padding: 3.5rem clamp(1.25rem, 5vw, 4.5rem) 4rem; max-width: 62rem; }
+  section { margin-bottom: 4.5rem; scroll-margin-top: 2rem; }
+  h2 { font-family: var(--head); font-size: 1.9rem; margin: 0 0 1.25rem; line-height: 1.2; }
+  .lead { font-size: 1.35rem; line-height: 1.5; max-width: 40rem; }
+  p { max-width: 42rem; }
+
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1.5rem; margin-top: 2rem; max-width: 42rem; }
+  .facts dt { font-family: var(--head); font-size: .85rem; color: var(--muted); }
+  .facts dd { margin: .1rem 0 0; font-family: var(--head); font-size: 1.15rem; font-weight: 500; }
+
+  .objectives { padding-left: 1.2rem; max-width: 42rem; }
+  .objectives li { margin-bottom: .6rem; }
+
+  .team { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.5rem; list-style: none; padding: 0; margin: 0; }
+  .team li { border-top: 3px solid var(--accent); padding-top: .6rem; }
+  .team strong { font-family: var(--head); font-size: 1.1rem; display: block; }
+  .team span { color: var(--muted); font-size: .95rem; }
+
+  /* Publicaciones */
+  .tools { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; margin-bottom: 2rem; }
+  .tools input {
+    font: inherit; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: 6px;
+    background: #fff; min-width: 15rem; flex: 1 1 15rem; max-width: 24rem;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .chip {
+    font-family: var(--head); font-size: .9rem; border: 1px solid var(--line); background: #fff;
+    color: var(--ink); padding: .35rem .8rem; border-radius: 999px; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--panel); color: #fff; border-color: var(--panel); }
+  .count { color: var(--muted); font-size: .95rem; margin: 0 0 1rem; }
+
+  .year { font-family: var(--head); font-size: 1.4rem; font-weight: 700; margin: 2rem 0 .5rem; color: var(--accent); }
+  .pub { padding: 1rem 0; border-bottom: 1px solid var(--line); max-width: 46rem; }
+  .pub h3 { font-size: 1.1rem; line-height: 1.4; margin: 0 0 .2rem; font-weight: 600; }
+  .pub .authors { margin: 0; color: var(--muted); font-size: .98rem; }
+  .pub .venue { margin: 0; font-style: italic; font-size: .98rem; }
+  .pub .meta { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin-top: .5rem; font-family: var(--head); font-size: .85rem; }
+  .tag { background: var(--accent-soft); color: #0a4d49; padding: .1rem .55rem; border-radius: 4px; }
+  .pub button {
+    font: inherit; font-family: var(--head); font-size: .85rem; background: none; border: 0;
+    color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0;
+  }
+  .empty { color: var(--muted); }
+
+  footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 1.25rem; max-width: 46rem; }
+
+  @media (max-width: 860px) {
+    body { grid-template-columns: 1fr; }
+    aside { position: static; height: auto; padding: 1.75rem 1.25rem; gap: 1.25rem; }
+    nav { flex-direction: row; flex-wrap: wrap; }
+    nav a { border-left: 0; border-bottom: 3px solid transparent; padding: .3rem .6rem; }
+    nav a:hover { border-bottom-color: var(--accent-soft); }
+    .funding { margin-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<aside>
+  <div>
+    <h1>Proyecto INICIA2023/01</h1>
+    <p class="sub">Inteligencia Artificial para el procesamiento de imágenes y textos: aplicaciones para el bien social · Universidad de La Rioja</p>
+  </div>
+  <nav aria-label="Secciones">
+    <a href="#proyecto">El proyecto</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#publicaciones">Publicaciones</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <p class="funding">Financiado por el Gobierno de La Rioja. Referencia: INICIA2023/01.</p>
+</aside>
+
+<main>
+  <section id="proyecto">
+    <h2>El proyecto</h2>
+    <p class="lead">El proyecto “Inteligencia Artificial para el procesamiento de imágenes y textos: aplicaciones para el bien social” está enfocado en dos ámbitos que tienen una implicación directa en la sociedad, y en los que durante estos tres años de ejecución del proyecto, hemos trabajado.
+</p>
+    <h2 style="margin-top:2.5rem">Ámbitos</h2>
+    <ul class="Objetivos:">
+      <li>Análisis automático y fiable de imágenes biomédicas.</li>
+      <li>Facilitar la transformación de información de interés para la ciudadanía en información accesible para toda la sociedad.</li>
+    </ul>
+    <dl class="facts">
+      <div><dt>Periodo</dt><dd>2023 – 2026</dd></div>
+      <div><dt>Investigadora principal</dt><dd>Gadea Mata Martínez</dd></div>
+      <div><dt>Entidad</dt><dd>Universidad de La Rioja</dd></div>
+    </dl>
+  </section>
+
+  <section id="equipo">
+    <h2>Equipo</h2>
+    <ul class="team">
+      <li><strong>Gadea Mata Martínez</strong><span>Investigadora principal </span></li>
+      <li><strong>Jónathan Heras Vicente</strong><span>Titular de Universidad</span></li>
+      <li><strong>Vico Pascual Martínez-Losa</strong><span>Titular de Universidad</span></li>
+      <li><strong>Eloy Mata Sotés</strong><span>Titular de Universidad</span></li>
+      <li><strong>Vanessa Alvear Gallón</strong><span>Estudiante de doctorado</span></li>
+      <li><strong>Mirari San Martín Lacunza</strong><span>Estudiante de doctorado</span></li>
+      <li><strong>Pablo Munarriz Senosiain</strong><span>Estudiante de doctorado</span></li>
+    </ul>
+  </section>
+
+  <section id="publicaciones">
+    <h2>Publicaciones</h2>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Buscar por título, autor o revista" aria-label="Buscar publicaciones">
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo"></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="list"></div>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <p>Escríbenos a gadea.mata at unirioja.es.</p>
+  </section>
+
+  <footer>© 2026 Proyecto INICIA2023/01. Contenido de la web bajo licencia CC BY 4.0.</footer>
+</main>
+
+<script>
+/* ============================================================
+   EDITA AQUÍ TUS PUBLICACIONES
+   Copia y pega un bloque { ... } por cada una.
+   - type: "Artículo", "Congreso", "Libro", "Tesis" (o el que quieras)
+   - doi y pdf son opcionales: deja "" si no los tienes
+   ============================================================ */
+const PUBLICATIONS = [
+  {
+    year: 2026, type: "Artículo",
+    title: "Transformer-based recognition of fine-grained assembly actions from skeleton data",
+    authors: "Patruno,C.; Alvear Gallón,M.V.; Mata,G.; Domínguez,C.; Cicirelli,G.",
+    venue: "Results in Engineering, 32",
+    doi: "10.1016/J.RINENG.2026.112625", url: "https://investigacion.unirioja.es/documentos/6aa6bbdf27083f8ef0215aa5", pdf: ""
+  },
+  {
+    year: 2026, type: "Artículo",
+    title: "Parameter efficient vs full fine-tuning for building children’s myopia prediction models",
+    authors: "Ros-Sánchez, E.; Domínguez,C.; Heras,J.; Oliver-Gutiérrez,D.; Royo,D.; Boixadera Espax,A., Zapata,M.A.",
+    venue: "Systems and Soft Computing, 8",
+    doi: "10.1016/j.sasc.2026.200452", url: "https://investigacion.unirioja.es/documentos/6987d9ac71f47e7e0ac11a55", pdf: ""
+  },
+  {
+    year: 2026, type: "Artículo",
+    title: "Clinical validation of artificial intelligence algorithms for the detection of different central-involved retinal pathologies and glaucoma from non-mydriatic images",
+    authors: "Vidal-Alaball,J.; Arocas Bonache,A.; Solé-Casals,J.; Royo Fibla,D.; Marin-Gomez,FX.; Distéfano, L.N.; Boixadera,A.; Casado-García,Á.; García-Domínguez,M.; Inés,A.; Heras,J.; Zapata,M.A.",
+    venue: "Frontiers in Artificial Intelligence, 9",
+    doi: "10.3389/FRAI.2026.1754682", url: "https://investigacion.unirioja.es/documentos/69db01c9226b77548f67b679", pdf: ""
+  },
+  {
+    year: 2026, type: "Artículo",
+    title: "Comparative evaluation of deep learning architectures for bioclast classification in atomic force microscopy images",
+    authors: "Moya,A.; Inés,A.; Cedrón,F.; Fernández-Lozano,C.; Fernández-Martínez,A.; Heras,J.",
+    venue: "Systems and Soft Computing, 8",
+    doi: "10.1016/J.SASC.2026.200458", url: "https://investigacion.unirioja.es/documentos/69b611107b66766ff3dbe335", pdf: ""
+  },
+  {
+    year: 2026, type: "Artículo",
+    title: "SAMJ: fast image annotation on ImageJ/Fiji via segment anything model",
+    authors: "García-López-de-Haro, C., Fuster-Barceló, C.; Rueden, C.T.; Heras, J.; Ulman, V.; Franco-Barranco, D.; Inés, A.; Eliceiri, K.; Olivo-Marin, J.C.; Tinevez, J.Y.; Sage, D.; Muñoz-Barrutia, A.",
+    venue: "Nature Communications, 1",
+    doi: "10.1038/S41467-026-71752-X", url: "https://investigacion.unirioja.es/documentos/6a52e9a81a6940418d8342c2", pdf: ""
+  },
+  {
+    year: 2026, type: "Artículo",
+    title: "Semi-seg: Semi-supervised learning framework for image segmentation",
+    authors: "Inés, A.; Heras, J.",
+    venue: "Neurocomputing, 667",
+    doi: "10.1016/J.NEUCOM.2025.132266", url: "https://investigacion.unirioja.es/documentos/694706a9221f004fbfa3c0fd", pdf: ""
+  },
+  {
+    year: 2026, type: "Artículo",
+    title: "Towards a Framework that Facilitates the Construction of Image Segmentation Models",
+    authors: "de Murua,J.O.; Domínguez,C.; Heras,J.; Pascual,V. ",
+    venue: "Lecture Notes in Computer Science, 16009 LNCS",
+    doi: "10.1007/978-3-032-02728-3_8", url: "https://investigacion.unirioja.es/documentos/690fb0409d779071e7cc37f8", pdf: ""
+  },
+  {
+    year: 2025, type: "Artículo",
+    title: "Anomaly detection applied to the classification of cytology images",
+    authors: "Marta, C.B.;  Doblaré, M.;  Heras, J.;  Mata, G.;  Ramírez, T.",
+    venue: "Biomedical Signal Processing and Control, 105",
+    doi: "10.1016/J.BSPC.2025.107625", url: "https://investigacion.unirioja.es/documentos/67b16e98eb752026d833f69b", pdf: ""
+  },
+  {
+    year: 2025, type: "Congreso",
+    title: "Transformer-based Human Action Recognition for Fine-Grained Industrial Assembly Tasks",
+    authors: "Alvear Gallón,M.V.; Patruno,C.; Mata,G.; Domínguez,C.; Cicirelli,G.",
+    venue: "Proceedings of 51st Annual Conference of the IEEE Industrial Electronics Society (IECON 2025), Madrid (Spain)",
+    doi: "10.1109/IECON58223.2025.11221050", url:"https://investigacion.unirioja.es/documentos/694706a9221f004fbfa3c0f2", pdf: ""
+  },
+  {
+    year: 2025, type: "Congreso",
+    title: "Zero-shot Prompting for Adapting Texts to Easy-to-Read Format",
+    authors: "San-Martín,M.;  Gómez,S.;  Heras,J.;  Martínez,I.; Mata,G.",
+    venue: "CEUR Workshop Proceedings,IberLEF 2025 - Proceedings of the Iberian Languages Evaluation Forum, co-located with the Conference of the Spanish Society for Natural Language Processing, SEPLN 2025",
+    doi: "10.0000/ejemplo.2024.002", url:"https://investigacion.unirioja.es/documentos/6a1b7879e3ade4144633376f", pdf: ""
+  },
+  {
+    year: 2025, type: "Congreso",
+    title: "LSEAvatar: An Avatar for Spanish Sign Language",
+    authors: "Agustín-Llach,M.P.; Alvear,V.; Domínguez,C.; García-Domínguez,M.; Heras,J.; Lanas,F.; Mata,G.; Munarriz-Senosiain,P.; Ochoa,P.; Martín,M.S.",
+    venue: "SEPLN-PD 2025 - Projects and System Demonstrations of SEPLN 2025, Proceedings of the Projects and System Demonstration Session of the 41st Annual International Conference of the Spanish Association for Natural Language Processing 2025",
+    doi: "", url:"https://investigacion.unirioja.es/documentos/69db01c9226b77548f67b66e", pdf: ""
+  },
+  {
+    year: 2024, type: "Congreso",
+    title: "Evaluation of Different Models for Spanish Sign Language Recognition",
+    authors: "Alvear Gallón,M.V.; Domínguez,C.; Mata,G.",
+    venue: "Proceedings of 10th International Conference on Control, Decision and Information Technologies (CoDIT), Valletta (Malta)",
+    doi: "10.1109/CODIT62066.2024.10708369", url:"https://investigacion.unirioja.es/documentos/673a639d10dcc339fb2b4d99", pdf: ""
+  },
+  {
+    year: 2024, type: "Artículo",
+    title: "Is ASR the right tool for the construction of Spoken Corpus Linguistics in European Spanish?",
+    authors: "San Martín, M.;  Heras, J.;  Mata, G.;  Gómez, S.",
+    venue: "Procesamiento del Lenguaje Natural, 73, p. 165-176",
+    doi: "10.26342/2024-73-12", url:"https://investigacion.unirioja.es/documentos/670967f4002d1b09ea0225fe", pdf: ""
+  },
+  {
+    year: 2024, type: "Congreso",
+    title: "Towards Human Action Recognition in Open Environments: A Proof of Concept on Spanish Sign Language Vowels",
+    authors: "Alvear Gallón,M.V.; Domínguez,C.; Mata,G.",
+    venue: "Proceedings of the XXIV International Conference on Human Computer Interaction (Interacción'24), A Coruña (Spain)",
+    doi: "10.1145/3657242.3658598", url:"https://investigacion.unirioja.es/documentos/69a5e5a5ad1f0e5093304f38", pdf: ""
+  },
+  {
+    year: 2024, type: "Póster",
+    title: "Improving Accessibility of Public Administrations using Natural Language Processing",
+    authors: "San Martín,M.",
+    venue: "11th ACM Celebration of Women in Computing, WomENcourage 2024, Madrid (Spain)",
+    doi: "", url:"", pdf: ""
+  },
+  {
+    year: 2024, type: "Póster",
+    title: "Gestural recognition of Spanish sign language vowels",
+    authors: "Alvear Gallón,M.V.",
+    venue: "11th ACM Celebration of Women in Computing, WomENcourage 2024, Madrid (Spain)",
+    doi: "", url:"", pdf: ""
+  },
+  {
+    year: 2024, type: "Póster",
+    title: "Gestural recognition of Spanish sign language vowels",
+    authors: "Alvear Gallón,M.V.",
+    venue: "11th ACM Celebration of Women in Computing, WomENcourage 2024, Madrid (Spain)",
+    doi: "", url:"", pdf: ""
+  },
+  {
+    year: 2024, type: "Congreso",
+    title: "Natural Language Processing for Improving Accessibility in Government Websites",
+    authors: "San Martín, M.",
+    venue: "Conferencia de la Asociación Española para la Inteligencia Artificial, CAEPIA 2024, A Coruña (Spain)",
+    doi: "", url:"", pdf: ""
+  },
+  {
+    year: 2024, type: "Congreso",
+    title: "Natural Language Processing for Improving Accessibility in Government Websites",
+    authors: "San Martín, M.",
+    venue: "Conferencia de la Asociación Española para la Inteligencia Artificial, CAEPIA 2024, A Coruña (Spain)",
+    doi: "", url:"",pdf: ""
+  },
+  {
+    year: 2024, type: "Congreso",
+    title: "Fine-tuning Segmentation Models for the Albayz´ın diarization challenge",
+    authors: "San Martín, M.;  Heras, J.;  Mata, G.",
+    venue: "ALBAYZIN Evaluation Challenge in the Conference IberSPEECH’2024, Aveiro (Portugal)",
+    doi: "", url:"", pdf: ""
+  }
+];
+const list = document.getElementById("list");
+const chipsBox = document.getElementById("chips");
+const count = document.getElementById("count");
+const q = document.getElementById("q");
+let activeType = "Todas";
+
+const types = ["Todas", ...new Set(PUBLICATIONS.map(p => p.type))];
+types.forEach(t => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.textContent = t;
+  b.setAttribute("aria-pressed", t === activeType);
+  b.addEventListener("click", () => {
+    activeType = t;
+    chipsBox.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+    render();
+  });
+  chipsBox.appendChild(b);
+});
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+
+function citation(p) {
+  let c = `${p.authors} (${p.year}). ${p.title}. ${p.venue}.`;
+  if (p.doi) c += ` https://doi.org/${p.doi}`;
+  return c;
+}
+
+function render() {
+  const term = q.value.trim().toLowerCase();
+  const items = PUBLICATIONS
+    .filter(p => activeType === "Todas" || p.type === activeType)
+    .filter(p => !term || [p.title, p.authors, p.venue].join(" ").toLowerCase().includes(term))
+    .sort((a, b) => b.year - a.year);
+
+  list.replaceChildren();
+  count.textContent = items.length === 1 ? "1 publicación" : `${items.length} publicaciones`;
+  if (!items.length) { list.appendChild(el("p", "empty", "No hay publicaciones que coincidan con la búsqueda.")); return; }
+
+  let lastYear = null;
+  items.forEach(p => {
+    if (p.year !== lastYear) { list.appendChild(el("h3", "year", String(p.year))); lastYear = p.year; }
+    const art = el("article", "pub");
+    art.appendChild(el("h3", null, p.title));
+    art.appendChild(el("p", "authors", p.authors));
+    art.appendChild(el("p", "venue", p.venue));
+
+    const meta = el("div", "meta");
+    meta.appendChild(el("span", "tag", p.type));
+    if (p.doi) {
+      const a = el("a", null, "DOI");
+      a.href = "https://doi.org/" + p.doi; a.target = "_blank"; a.rel = "noopener";
+      meta.appendChild(a);
+    }
+    if (p.url) {
+      const a = el("a", null, "Enlace");
+      a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+      meta.appendChild(a);
+    }
+    if (p.pdf) {
+      const a = el("a", null, "PDF");
+      a.href = p.pdf; a.target = "_blank"; a.rel = "noopener";
+      meta.appendChild(a);
+    }
+    const cite = el("button", null, "Copiar cita");
+    cite.type = "button";
+    cite.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(citation(p)); cite.textContent = "Copiada"; }
+      catch (e) { cite.textContent = "No se pudo copiar"; }
+      setTimeout(() => cite.textContent = "Copiar cita", 1800);
+    });
+    meta.appendChild(cite);
+    art.appendChild(meta);
+    list.appendChild(art);
+  });
+}
+
+q.addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
